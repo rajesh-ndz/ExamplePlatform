@@ -1,105 +1,72 @@
-variable "lb_create_sg" {
-  type        = bool
-  description = "Whether to create security group for the LB"
+variable "env_name" {
+  type = string
 }
 
-variable "common_tags" {
-  type        = map(string)
-  description = "Common tags for all resources"
+variable "name" {
+  type    = string
+  default = "nlb"
 }
 
-variable "load_balancer_type" {
-  type        = string
-  description = "Type of Load Balancer (application or network)"
+variable "vpc_id" {
+  type = string
 }
 
-variable "internal" {
-  type        = bool
-  description = "Whether the LB is internal or internet-facing"
+variable "subnet_ids" {
+  type    = list(string)
+  default = []
 }
 
-variable "target_port" {
-  type        = number
-  description = "Port on which the target instances listen"
-}
-
-variable "lb_egress_roles" {
+variable "subnet_mapping" {
   type = list(object({
-    description      = string
-    from_port        = number
-    to_port          = number
-    protocol         = string
-    cidr_blocks      = list(string)
-    ipv6_cidr_blocks = list(string)
-    security_groups  = list(string)
-    self             = bool
-  }))
-  description = "Egress rules for the LB security group"
-}
-
-
-variable "environment" {
-  type        = string
-  description = "Environment name (e.g., dev, stage, prod)"
- 
-}
-
-variable "region" {
-  type        = string
-  description = "The AWS region"
-}
-
-
-variable "stack_name" {
-  type        = string
-  default     = "idlms-api"
-  description = "Base name for NLB and related resources"
-}
-
-variable "lb_ingress_port" {
-  type        = number
-  default     = 4000
-  description = "Ingress port for the NLB security group"
-}
-
-variable "lb_ingress_cidr_blocks" {
-  type        = list(string)
-  default     = ["0.0.0.0/0"]
-  description = "CIDR blocks allowed to access the load balancer"
-}
-
-
-variable "ssm_param_name" {
-  type        = string
-  description = "SSM parameter name used by CloudWatch agent"
-}
-
-variable "ssm_tag_name" {
-  type        = string
-  description = "Tag value assigned to the SSM parameter"
-}
-
-
-variable "subnet_with_az" {
-  description = "List of objects with AZ and subnet_id used for subnet mapping"
-  type = list(object({
-    az        = string
-    subnet_id = string
+    subnet_id            = string
+    allocation_id        = optional(string)
+    private_ipv4_address = optional(string)
+    ipv6_address         = optional(string)
   }))
   default = []
 }
 
-variable "additional_ports" {
-  description = "List of ports the NLB should listen on and forward to"
-  type        = list(number)
+variable "internal" {
+  type    = bool
+  default = true
 }
 
-variable "tf_state_bucket" {
-  description = "Name of the S3 bucket storing Terraform remote state"
-  type        = string
+variable "ports" {
+  type    = list(number)
+  default = [4000]
 }
 
-variable "tf_state_region" {
-  description = "Region of the Terraform backend bucket"
-  type        = string
+variable "target_type" {
+  type    = string
+  default = "instance"
+}
+
+variable "instance_ids" {
+  type    = list(string)
+  default = []
+}
+
+variable "ip_addresses" {
+  type    = list(string)
+  default = []
+}
+
+variable "cross_zone" {
+  type    = bool
+  default = true
+}
+
+variable "deregistration_delay" {
+  type    = number
+  default = 60
+}
+
+variable "health_check_protocol" {
+  type    = string
+  default = "TCP"
+}
+
+variable "tags" {
+  type    = map(string)
+  default = {}
 }

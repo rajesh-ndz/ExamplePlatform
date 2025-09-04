@@ -1,35 +1,27 @@
-resource "aws_vpc" "this" {
-  cidr_block = var.cidr_block
+terraform {
+  required_version = ">= 1.5.0"
+
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = ">= 5.0"
+    }
+  }
+}
+
+provider "aws" {
+  region = var.region
+}
+
+locals {
+  name_tags = merge(var.tags, { Environment = var.env_name })
+}
+
+resource "aws_vpc" "idlms_vpc" {
+  cidr_block           = var.vpc_cidr
+  instance_tenancy     = var.instance_tenancy
   enable_dns_support   = var.enable_dns_support
   enable_dns_hostnames = var.enable_dns_hostnames
-  instance_tenancy     = var.instance_tenancy
 
-  tags = merge(
-    var.global_tags,
-    { Name = "${var.name}-vpc" }
-  )
-
+  tags = merge(local.name_tags, { Name = var.vpc_name })
 }
-resource "aws_subnet" "public" {
-  count                   = length(var.public_subnet_cidrs)
-  vpc_id                  = aws_vpc.this.id
-  cidr_block              = var.public_subnet_cidrs[count.index]
-  map_public_ip_on_launch = var.map_public_ip_on_launch
-
-  tags = merge(
-    var.global_tags,
-    { Name = "${var.name}-public-subnet-${count.index}" }
-  )
-}
-
-resource "aws_subnet" "private" {
-  count      = length(var.private_subnet_cidrs)
-  vpc_id     = aws_vpc.this.id
-  cidr_block = var.private_subnet_cidrs[count.index]
-
-  tags = merge(
-    var.global_tags,
-    { Name = "${var.name}-private-subnet-${count.index}" }
-  )
-}
-

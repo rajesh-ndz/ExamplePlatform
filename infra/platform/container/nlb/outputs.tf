@@ -1,28 +1,7 @@
-output "nlb_id" {
-  value = module.group_1_nlb.lb_id
-}
-
-output "nlb_arn" {
-  value = module.group_1_nlb.lb_arn
-}
-
-output "nlb_dns_name" {
-  value = module.group_1_nlb.lb_dns_name
-}
-
-output "nlb_zone_id" {
-  value = module.group_1_nlb.lb_zone_id
-}
-
-output "nlb_arn_suffix" {
-  value = module.group_1_nlb.lb_arn_suffix
-}
-
-output "nlb_listener_arns" {
-  value = module.group_1_nlb.lb_listener_arns
-}
-
-output "nlb_private_subnets_with_az" {
-  value = module.group_1_nlb.private_subnets_with_az
-}
-
+output "lb_arn"             { value = module.nlb.lb_arn }
+output "lb_dns_name"       { value = module.nlb.lb_dns_name }
+output "lb_zone_id"        { value = module.nlb.lb_zone_id }
+output "lb_name"           { value = module.nlb.lb_name }
+output "target_group_arns" { value = module.nlb.target_group_arns }
+output "listener_arns"     { value = module.nlb.listener_arns }
+output "attachment_ids"    { value = module.nlb.attachment_ids }

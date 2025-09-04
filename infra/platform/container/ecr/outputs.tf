@@ -1,8 +1,14 @@
-output "ecr_repository_url" {
-  value = module.ecr_license_api.repository_url
+output "repository_names" {
+  description = "Final created repo names (ordered)"
+  value       = local.repo_names
 }
 
-output "ecr_repository_name" {
-  value = module.ecr_license_api.repository_name
+output "repository_urls" {
+  description = "ECR repository URLs (ordered like repository_names)"
+  value       = local.repository_urls
 }
 
+output "repository_arns" {
+  description = "ECR repository ARNs (ordered like repository_names)"
+  value       = local.repository_arns
+}

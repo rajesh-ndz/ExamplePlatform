@@ -1,20 +1,32 @@
-variable "environment" {
-  type    = string
+variable "env_name" {
+  type = string
 }
 
-variable "region" {
-  description = "AWS region to deploy resources into"
-  type        = string
+variable "repositories" {
+  type = list(string) # e.g., ["idlms-api"]
+}
+
+variable "prefix_with_env" {
+  type    = bool
+  default = true # stage-<name> if true
 }
 
 variable "image_tag_mutability" {
-  type        = string
+  type    = string
+  default = "IMMUTABLE" # or "MUTABLE"
 }
 
 variable "scan_on_push" {
-  type        = bool
+  type    = bool
+  default = true
 }
 
-variable "encryption_type" {
-  type        = string
+variable "force_delete" {
+  type    = bool
+  default = true
+}
+
+variable "tags" {
+  type    = map(string)
+  default = {}
 }

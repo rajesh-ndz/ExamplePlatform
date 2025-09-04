@@ -1,2 +1,0 @@
-# ExamplePlatform
-Example Platform 
